@@ -5,7 +5,6 @@
 <meta name="description" content="Sistema solar 3D interactivo para alunos do 7.º ao 9.º ano.">
 <meta name="author" content="DanielPro"><meta name="theme-color" content="#0a1020">
 <meta property="og:title" content="Sistema Solar 3D"><meta property="og:description" content="Sistema solar 3D interactivo para alunos do 7.º ao 9.º ano."><meta property="og:type" content="website">
-<link rel="alternate icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Ctext%20y%3D%27.9em%27%20font-size%3D%2790%27%3E%F0%9F%AA%90%3C/text%3E%3C/svg%3E">
 <title>Sistema Solar 3D · DanielPro Labs</title>
 <style>
@@ -24,7 +23,7 @@ footer{position:fixed;left:0;right:0;bottom:0;z-index:2;padding:8px 12px calc(8p
 #ctl{display:flex;gap:10px;align-items:center;font-size:12px;flex-wrap:wrap;justify-content:center}input{accent-color:#7c9cff;width:150px}
 small{opacity:.45;font-size:10px;text-align:center}
 .lb{position:fixed;left:0;top:0;font-size:11px;opacity:.8;cursor:pointer;z-index:1;white-space:nowrap;padding:4px 6px}
-@media(max-width:700px){#card{left:10px;right:10px;width:auto;top:auto;bottom:178px;max-height:36dvh;padding:14px}}
+@media(max-width:700px){#card{left:10px;right:10px;width:auto;top:auto;bottom:var(--fh,178px);max-height:36dvh;padding:14px}}
 #tools{position:fixed;left:14px;top:96px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;z-index:2}#tools button{font-size:13px}#date{width:100%;text-align:center;opacity:.7}
 #panel{max-width:min(640px,94vw)}.opts{display:grid;gap:8px;margin:12px 0}.opts button.good{background:#1f9d62}.opts button.bad{background:#c0392b}
 @media(max-width:700px){#tools{flex-direction:row;top:92px;left:10px}#tools button{font-size:12px;padding:5px 10px}}
@@ -222,5 +221,6 @@ if(d.fullscreenEnabled)mk('⛶','Ecrã inteiro / Fullscreen',()=>d.fullscreenEle
 d.querySelector('#lang').after(box);
 })();
 </script>
+<script>new ResizeObserver(()=>document.documentElement.style.setProperty('--fh',document.querySelector('footer').offsetHeight+8+'px')).observe(document.querySelector('footer'));</script>
 </body>
 </html>
