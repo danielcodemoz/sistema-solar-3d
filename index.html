@@ -28,16 +28,45 @@ small{opacity:.45;font-size:10px;text-align:center}
 #panel{max-width:min(640px,94vw)}.opts{display:grid;gap:8px;margin:12px 0}.opts button.good{background:#1f9d62}.opts button.bad{background:#c0392b}
 @media(max-width:700px){#tools{flex-direction:row;top:92px;left:10px}#tools button{font-size:12px;padding:5px 10px}}
 @media(max-width:700px){header{padding:12px}header p{display:none}header h1{font-size:17px;line-height:1.2}header button,.sx button{padding:5px 9px!important;font-size:13px}#tools{top:64px!important}}#panel canvas{position:static;inset:auto}
+#boot.read-mode{display:block;overflow:auto;text-align:left;padding:clamp(12px,4vw,36px);background:linear-gradient(155deg,#141936,#03040c);font-weight:400}.read-panel{max-width:1100px;margin:auto}.read-header{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-bottom:1rem}.read-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:12px;margin:20px 0}.read-grid article{border:1px solid #ffffff26;background:#ffffff0d;padding:16px;border-radius:12px}.read-grid article p{margin-top:8px}.read-grid h2{font-size:1.15rem}.read-panel>p{max-width:70ch}header>div{min-width:0}header>div:last-child{flex-wrap:wrap;justify-content:flex-end;max-width:60%}#reset{min-height:36px}#card{overflow:auto;max-height:calc(100dvh - 175px)}@media(max-width:700px){#card{max-height:35dvh}#tools{max-width:100vw;overflow-x:auto;white-space:nowrap}header>div:last-child{gap:4px!important}header button{min-height:32px}}
+#tools button{background:#151e3ddd;border-color:#5366a8;border-radius:9px}#tools button.on,#tools button:hover{background:#7c9cff;color:#070b1f}#card{border-top:3px solid #829dff;scrollbar-width:thin;scrollbar-color:#829dff transparent}footer{background:linear-gradient(0deg,#0b1026f5,transparent)}#list{scrollbar-width:thin;scrollbar-color:#829dff #0b1026}#list button{background:#151e3d;border-color:#5366a8}#list button:hover,#list button.on{background:#7c9cff;color:#070b1f}
 </style>
 </head>
 <body>
 <div id="boot">A carregar…</div>
-<script>{const t0=Date.now(),b=document.getElementById("boot");const i=setInterval(()=>{if(window.__ready){b.remove();clearInterval(i)}else if(Date.now()-t0>12000){b.textContent="Não foi possível carregar o 3D. Verifique a ligação à internet e o suporte a WebGL, depois recarregue a página."}},150)}</script>
+<script>
+(()=>{const b=document.getElementById("boot");const P=[
+{n:['Mercúrio','Mercury'],d:4879,a:57.9,p:88,h:4222.6,t:167,g:3.7,m:0,r:.45,o:6,c:['#8d8580','#bfb6ad','#6e6760'],f:['O planeta mais pequeno. Quase sem atmosfera, passa de muito quente de dia a muito frio de noite.','The smallest planet. With almost no atmosphere, it swings from very hot by day to very cold by night.']},
+{n:['Vénus','Venus'],d:12104,a:108.2,p:224.7,h:2802,t:464,g:8.9,m:0,r:.8,o:8.5,c:['#e8c27a','#f4deb0','#c99a55'],f:['O planeta mais quente: a sua atmosfera densa de dióxido de carbono retém o calor. Roda ao contrário da maioria.','The hottest planet: its thick carbon dioxide atmosphere traps heat. It spins backwards compared with most.']},
+{n:['Terra','Earth'],d:12756,a:149.6,p:365.2,h:24,t:15,g:9.8,m:1,r:.85,o:11.5,c:['#1f5fbf','#3f9b55','#e8f1ff'],f:['A nossa casa: o único planeta onde se conhece vida e com água líquida abundante à superfície.','Our home: the only planet known to have life, with plenty of liquid water on its surface.']},
+{n:['Marte','Mars'],d:6792,a:228,p:687,h:24.7,t:-65,g:3.7,m:2,r:.6,o:14.5,c:['#b9502f','#d9774a','#7d3422'],f:['O «planeta vermelho», por causa do óxido de ferro. Tem o Monte Olimpo, um vulcão gigante.','The “red planet”, coloured by iron oxide. It has Olympus Mons, a giant volcano.']},
+{n:['Júpiter','Jupiter'],d:142984,a:778.5,p:4331,h:9.9,t:-110,g:23.1,m:115,r:2.3,o:20,c:['#c9a27a','#efe0c4','#9c6b4a'],f:['O maior planeta. A Grande Mancha Vermelha é uma tempestade gigante que dura há séculos.','The largest planet. The Great Red Spot is a giant storm that has lasted for centuries.']},
+{n:['Saturno','Saturn'],d:120536,a:1432,p:10747,h:10.7,t:-140,g:9,m:293,r:1.9,o:27,c:['#d8c08a','#f0e2b8','#b59a62'],ring:1,f:['Famoso pelos seus anéis, formados por inúmeros pedaços de gelo e rocha.','Famous for its rings, made of countless pieces of ice and rock.']},
+{n:['Úrano','Uranus'],d:51118,a:2867,p:30589,h:17.2,t:-195,g:8.7,m:29,r:1.35,o:33,c:['#8fd6de','#b5e8ec','#74c2cc'],f:['Está quase «deitado»: o seu eixo tem uma inclinação de cerca de 98°.','It is tipped almost on its side, with an axial tilt of about 98°.']},
+{n:['Neptuno','Neptune'],d:49528,a:4515,p:59800,h:16.1,t:-200,g:11,m:16,r:1.3,o:38,c:['#3457d5','#5b84f0','#27409c'],f:['O planeta mais afastado do Sol, com ventos extremamente fortes.','The farthest planet from the Sun, with extremely strong winds.']}];
+
+let fallback=false, lang=document.documentElement.lang==='en'?'en':'pt';
+try{lang=localStorage.getItem('lang')==='en'?'en':'pt'}catch{}
+function render(){
+fallback=true;b.classList.add("read-mode");b.replaceChildren();
+const mk=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text});
+const section=mk('section','');section.className='read-panel';
+const header=mk('div','');header.className='read-header';
+const h=mk('h1',lang==='en'?'Solar System · study mode':'Sistema Solar · modo de estudo');header.append(h);
+const toggle=mk('button',lang==='en'?'PT':'EN');toggle.type='button';toggle.onclick=()=>{lang=lang==='pt'?'en':'pt';render()}; header.append(toggle);section.append(header);
+section.append(mk('p',lang==='en'?'3D is unavailable. Explore this lightweight reference instead; no WebGL needed.':'O 3D está indisponível. Explore esta referência leve, sem necessidade de WebGL.'));
+const grid=mk('div','');grid.className='read-grid';
+for(const d of P){const card=mk('article','');card.style.borderTop='4px solid '+d.c[0];card.append(mk('h2',d.n[lang==='en'?1:0]),mk('p',d.f[lang==='en'?1:0]),mk('p',(lang==='en'?'Diameter: ':'Diâmetro: ')+d.d.toLocaleString(lang==='en'?'en-GB':'pt-PT')+' km'),mk('p',(lang==='en'?'Orbit: ':'Órbita: ')+d.p+' '+(lang==='en'?'days':'dias')));grid.append(card)}
+section.append(grid);const retry=mk('button',lang==='en'?'Retry 3D':'Tentar 3D novamente');retry.onclick=()=>location.reload();section.append(retry);b.append(section);
+}
+const start=Date.now();const interval=setInterval(()=>{if(window.__ready){b.remove();clearInterval(interval)}else if(!fallback&&Date.now()-start>12000){render()}},200);
+})();
+</script>
 <noscript><p style="padding:24px">É necessário activar o JavaScript.</p></noscript>
-<header><div><h1 data-t="title"></h1><p data-t="sub"></p></div><div style="display:flex;gap:8px;align-items:flex-start"><button id="reset">⟲</button><button id="lang">EN</button></div></header>
-<aside id="card"><button id="close">✕</button><h2></h2><dl></dl><p></p></aside>
+<header><div><h1 data-t="title"></h1><p data-t="sub"></p></div><div style="display:flex;gap:8px;align-items:flex-start"><button id="reset" aria-label="Repor vista / Reset view">⟲</button><button id="lang" aria-label="Idioma / Language">EN</button></div></header>
+<aside id="card"><button id="close" aria-label="Fechar / Close">✕</button><h2></h2><dl></dl><p></p></aside>
 <div id="labels"></div>
-<footer><div id="list"></div><div id="ctl"><button id="play">❚❚</button><span data-t="speed"></span><input id="speed" type="range" min="0" max="100" value="35"><b id="rate"></b></div><small data-t="src"></small></footer>
+<footer><div id="list"></div><div id="ctl"><button id="play" aria-label="Pausa ou retomar / Pause or resume">❚❚</button><span data-t="speed"></span><input aria-label="Velocidade / Speed" id="speed" type="range" min="0" max="100" value="35"><b id="rate"></b></div><small data-t="src"></small></footer>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
