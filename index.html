@@ -34,6 +34,13 @@ small{opacity:.45;font-size:10px;text-align:center}
 <style>
 .planet-order{background:#22274a;color:#fff;padding:11px;border:1px solid #7982bd;border-radius:10px;font:inherit;max-width:100%;margin-bottom:18px}.read-grid meter{display:block;width:100%;height:14px;margin-top:6px}.read-grid strong{font-size:.87rem;color:#c5ceff}
 </style>
+<style>
+
+.read-grid article{background:linear-gradient(135deg,#232743,#101527);box-shadow:0 10px 28px #0002}.read-grid h2{display:flex;align-items:center;gap:10px}.read-grid h2:before{content:'';flex:none;width:16px;height:16px;background:radial-gradient(circle at 30% 25%,white,#a4abef 30%,#484785 75%);border-radius:50%;box-shadow:0 0 18px #89aff859}.read-grid article p{line-height:1.6}.planet-order{min-height:42px;padding:8px 14px;border-radius:10px;background:#182039;color:#fff;border:1px solid #788ec8}#ctl{backdrop-filter:blur(14px)}#list button{min-height:40px}
+:is(button,a,input,textarea,select,summary):focus-visible{outline:3px solid var(--accent,#879efa);outline-offset:3px}
+@media(pointer:coarse){button:not(.cell){min-height:40px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button,a,input{transition:none!important}}
+</style>
 </head>
 <body>
 <div id="boot">A carregar…</div>
@@ -82,7 +89,7 @@ order.onchange=()=>{
 };
 section.append(order,grid);const retry=mk('button',lang==='en'?'Retry 3D':'Tentar 3D novamente');retry.onclick=()=>location.reload();section.append(retry);b.append(section);
 }
-const start=Date.now();const interval=setInterval(()=>{if(window.__ready){b.remove();clearInterval(interval)}else if(!fallback&&Date.now()-start>12000){render()}},200);
+const start=Date.now();const interval=setInterval(()=>{if(window.__ready){b.remove();clearInterval(interval)}else if(!fallback&&Date.now()-start>2200){render()}},200);
 })();
 </script>
 <noscript><p style="padding:24px">É necessário activar o JavaScript.</p></noscript>
