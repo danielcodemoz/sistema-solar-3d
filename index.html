@@ -31,6 +31,9 @@ small{opacity:.45;font-size:10px;text-align:center}
 #boot.read-mode{display:block;overflow:auto;text-align:left;padding:clamp(12px,4vw,36px);background:linear-gradient(155deg,#141936,#03040c);font-weight:400}.read-panel{max-width:1100px;margin:auto}.read-header{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-bottom:1rem}.read-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:12px;margin:20px 0}.read-grid article{border:1px solid #ffffff26;background:#ffffff0d;padding:16px;border-radius:12px}.read-grid article p{margin-top:8px}.read-grid h2{font-size:1.15rem}.read-panel>p{max-width:70ch}header>div{min-width:0}header>div:last-child{flex-wrap:wrap;justify-content:flex-end;max-width:60%}#reset{min-height:36px}#card{overflow:auto;max-height:calc(100dvh - 175px)}@media(max-width:700px){#card{max-height:35dvh}#tools{max-width:100vw;overflow-x:auto;white-space:nowrap}header>div:last-child{gap:4px!important}header button{min-height:32px}}
 #tools button{background:#151e3ddd;border-color:#5366a8;border-radius:9px}#tools button.on,#tools button:hover{background:#7c9cff;color:#070b1f}#card{border-top:3px solid #829dff;scrollbar-width:thin;scrollbar-color:#829dff transparent}footer{background:linear-gradient(0deg,#0b1026f5,transparent)}#list{scrollbar-width:thin;scrollbar-color:#829dff #0b1026}#list button{background:#151e3d;border-color:#5366a8}#list button:hover,#list button.on{background:#7c9cff;color:#070b1f}
 </style>
+<style>
+.planet-order{background:#22274a;color:#fff;padding:11px;border:1px solid #7982bd;border-radius:10px;font:inherit;max-width:100%;margin-bottom:18px}.read-grid meter{display:block;width:100%;height:14px;margin-top:6px}.read-grid strong{font-size:.87rem;color:#c5ceff}
+</style>
 </head>
 <body>
 <div id="boot">A carregar…</div>
@@ -57,7 +60,27 @@ const toggle=mk('button',lang==='en'?'PT':'EN');toggle.type='button';toggle.oncl
 section.append(mk('p',lang==='en'?'3D is unavailable. Explore this lightweight reference instead; no WebGL needed.':'O 3D está indisponível. Explore esta referência leve, sem necessidade de WebGL.'));
 const grid=mk('div','');grid.className='read-grid';
 for(const d of P){const card=mk('article','');card.style.borderTop='4px solid '+d.c[0];card.append(mk('h2',d.n[lang==='en'?1:0]),mk('p',d.f[lang==='en'?1:0]),mk('p',(lang==='en'?'Diameter: ':'Diâmetro: ')+d.d.toLocaleString(lang==='en'?'en-GB':'pt-PT')+' km'),mk('p',(lang==='en'?'Orbit: ':'Órbita: ')+d.p+' '+(lang==='en'?'days':'dias')));grid.append(card)}
-section.append(grid);const retry=mk('button',lang==='en'?'Retry 3D':'Tentar 3D novamente');retry.onclick=()=>location.reload();section.append(retry);b.append(section);
+const order=mk('select',''),en=lang==='en';
+order.className='planet-order';
+order.setAttribute('aria-label',en?'Sort planets':'Ordenar planetas');
+order.add(new Option(en?'Distance from the Sun':'Distância ao Sol','a'));
+order.add(new Option(en?'Largest diameter first':'Maior diâmetro primeiro','d'));
+order.add(new Option(en?'Shortest orbit first':'Órbita mais curta primeiro','p'));
+const entries=[...grid.children].map((card,i)=>({card,planet:P[i]}));
+const earth=P[2].d;
+for(const {card,planet} of entries){
+  const ratio=mk('strong',(planet.d/earth).toLocaleString(en?'en-GB':'pt-PT',{maximumFractionDigits:2})+(en?' × Earth’s diameter':' × diâmetro da Terra'));
+  const meter=mk('meter','');
+  meter.min=0;meter.max=Math.max(...P.map(p=>p.d));meter.value=planet.d;
+  meter.setAttribute('aria-label',ratio.textContent);
+  card.append(ratio,meter);
+}
+order.onchange=()=>{
+  const key=order.value;
+  entries.sort((x,y)=>(x.planet[key]-y.planet[key])*(key==='d'?-1:1));
+  grid.replaceChildren(...entries.map(x=>x.card));
+};
+section.append(order,grid);const retry=mk('button',lang==='en'?'Retry 3D':'Tentar 3D novamente');retry.onclick=()=>location.reload();section.append(retry);b.append(section);
 }
 const start=Date.now();const interval=setInterval(()=>{if(window.__ready){b.remove();clearInterval(interval)}else if(!fallback&&Date.now()-start>12000){render()}},200);
 })();
@@ -115,7 +138,8 @@ function card(){
   $('#card').style.display=sel?'block':'none';if(!sel)return;
   const t=T[lang],i=I(),n=v=>v.toLocaleString(t.loc,{maximumFractionDigits:1});
   $('#card h2').textContent=sel.n[i];$('#card p').textContent=sel.f[i];
-  const rows=sel.d?[[t.d,n(sel.d)+' km'],[t.a,n(sel.a)+' '+t.mi],[t.l,n(sel.a*1e6/299792.458/60)+' '+t.min],[t.p,sel.p<700?n(sel.p)+' '+t.days:n(sel.p/365.2)+' '+t.years],[t.h,n(sel.h)+' '+t.hours],[t.t,n(sel.t)+' °C'],[t.g,n(sel.g)+' m/s²'],[t.w,n(50*sel.g/9.8)+' kg'],[t.m,n(sel.m)]]:[];
+  const rows=sel.d?[[t.d,n(sel.d)+' km'],
+    [lang==='pt'?'Diâmetro relativo':'Relative diameter',(sel.d/P[2].d).toLocaleString(t.loc,{maximumFractionDigits:2})+(lang==='pt'?' × Terra':' × Earth')],[t.a,n(sel.a)+' '+t.mi],[t.l,n(sel.a*1e6/299792.458/60)+' '+t.min],[t.p,sel.p<700?n(sel.p)+' '+t.days:n(sel.p/365.2)+' '+t.years],[t.h,n(sel.h)+' '+t.hours],[t.t,n(sel.t)+' °C'],[t.g,n(sel.g)+' m/s²'],[t.w,n(50*sel.g/9.8)+' kg'],[t.m,n(sel.m)]]:[];
   $('#card dl').replaceChildren(...rows.flatMap(([a,b])=>[Object.assign(document.createElement('dt'),{textContent:a}),Object.assign(document.createElement('dd'),{textContent:b})]));
 }
 function select(b){
