@@ -15,7 +15,7 @@ header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-be
 h1{font-size:clamp(20px,4vw,30px)}header p{font-size:13px;opacity:.65}
 button{font:inherit;color:inherit;background:#ffffff14;border:1px solid #ffffff26;border-radius:99px;padding:6px 13px;cursor:pointer;backdrop-filter:blur(8px);pointer-events:auto}
 button.on,button:hover{background:#7c9cff;border-color:#7c9cff;color:#070b1f}
-#card{position:fixed;right:16px;top:90px;width:320px;max-height:calc(100dvh - 230px);overflow:auto;background:#0b1026e6;border:1px solid #ffffff22;border-radius:18px;padding:18px;z-index:3;display:none}
+#card{position:fixed;right:16px;top:90px;width:320px;max-height:calc(100dvh - var(--fh,178px) - 110px);overflow:auto;background:#0b1026e6;border:1px solid #ffffff22;border-radius:18px;padding:18px;z-index:3;display:none}
 #card h2{font-size:24px}dl{display:grid;grid-template-columns:auto auto;gap:6px 12px;margin:12px 0;font-size:13px}dt{opacity:.6}dd{text-align:right;font-weight:600}
 #close{float:right}
 footer{position:fixed;left:0;right:0;bottom:0;z-index:2;padding:8px 12px calc(8px + env(safe-area-inset-bottom));display:grid;gap:8px;justify-items:center}
@@ -28,7 +28,7 @@ small{opacity:.45;font-size:10px;text-align:center}
 #panel{max-width:min(640px,94vw)}.opts{display:grid;gap:8px;margin:12px 0}.opts button.good{background:#1f9d62}.opts button.bad{background:#c0392b}
 @media(max-width:700px){#tools{flex-direction:row;top:92px;left:10px}#tools button{font-size:12px;padding:5px 10px}}
 @media(max-width:700px){header{padding:12px}header p{display:none}header h1{font-size:17px;line-height:1.2}header button,.sx button{padding:5px 9px!important;font-size:13px}#tools{top:64px!important}}#panel canvas{position:static;inset:auto}
-#boot.read-mode{display:block;overflow:auto;text-align:left;padding:clamp(12px,4vw,36px);background:linear-gradient(155deg,#141936,#03040c);font-weight:400}.read-panel{max-width:1100px;margin:auto}.read-header{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-bottom:1rem}.read-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:12px;margin:20px 0}.read-grid article{border:1px solid #ffffff26;background:#ffffff0d;padding:16px;border-radius:12px}.read-grid article p{margin-top:8px}.read-grid h2{font-size:1.15rem}.read-panel>p{max-width:70ch}header>div{min-width:0}header>div:last-child{flex-wrap:wrap;justify-content:flex-end;max-width:60%}#reset{min-height:36px}#card{overflow:auto;max-height:calc(100dvh - 175px)}@media(max-width:700px){#card{max-height:35dvh}#tools{max-width:100vw;overflow-x:auto;white-space:nowrap}header>div:last-child{gap:4px!important}header button{min-height:32px}}
+#boot.read-mode{display:block;overflow:auto;text-align:left;padding:clamp(12px,4vw,36px);background:linear-gradient(155deg,#141936,#03040c);font-weight:400}.read-panel{max-width:1100px;margin:auto}.read-header{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-bottom:1rem}.read-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:12px;margin:20px 0}.read-grid article{border:1px solid #ffffff26;background:#ffffff0d;padding:16px;border-radius:12px}.read-grid article p{margin-top:8px}.read-grid h2{font-size:1.15rem}.read-panel>p{max-width:70ch}header>div{min-width:0}header>div:last-child{flex-wrap:wrap;justify-content:flex-end;max-width:60%}#reset{min-height:36px}#card{overflow:auto;max-height:calc(100dvh - var(--fh,178px) - 110px)}@media(max-width:700px){#card{max-height:35dvh}#tools{max-width:100vw;overflow-x:auto;white-space:nowrap}header>div:last-child{gap:4px!important}header button{min-height:32px}}
 #tools button{background:#151e3ddd;border-color:#5366a8;border-radius:9px}#tools button.on,#tools button:hover{background:#7c9cff;color:#070b1f}#card{border-top:3px solid #829dff;scrollbar-width:thin;scrollbar-color:#829dff transparent}footer{background:linear-gradient(0deg,#0b1026f5,transparent)}#list{scrollbar-width:thin;scrollbar-color:#829dff #0b1026}#list button{background:#151e3d;border-color:#5366a8}#list button:hover,#list button.on{background:#7c9cff;color:#070b1f}
 </style>
 <style>
@@ -56,7 +56,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 <style>
 #card input[type=number]{font-size:16px;min-height:36px}#card input[aria-invalid=true]{outline:2px solid #ffaf91}#ctl #play{min-width:42px;min-height:42px}#rate{font-variant-numeric:tabular-nums}
 </style>
-</head>
+<style>#tools{max-width:calc(100vw - 24px);overflow-x:auto}#tools button{white-space:nowrap;flex:none}#help a{color:#bed6ff}#help p{margin:1em 0}@media(max-width:700px){#card{max-height:32dvh;overflow:auto}}</style><style>@media(min-width:701px){#card{width:clamp(240px,28vw,320px);padding:15px}#card dl{font-size:12px}}#tools button{font-weight:600}</style></head>
 <body>
 <div id="boot">A carregar…</div>
 <script>
@@ -150,7 +150,109 @@ const $=s=>document.querySelector(s),I=()=>lang==='pt'?0:1;
 const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,matchMedia("(pointer:coarse)").matches ? 1.5 : 2));document.body.prepend(renderer.domElement);
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1,.1,1000),ctl=new OrbitControls(cam,renderer.domElement);
 ctl.enableDamping=true;ctl.enablePan=false;ctl.minDistance=3;ctl.maxDistance=220;
-scene.add(new THREE.AmbientLight(0xffffff,.45),new THREE.PointLight(0xffffff,3,0,0));
+scene.add(new THREE.AmbientLight(0xb7cfff,.19),new THREE.PointLight(0xfff5eb,3.65,0,0));
+let guides=true;
+const paths=[];
+// Local colour maps. Keep a lightweight material if any individual asset fails.
+const loader=new THREE.TextureLoader();
+let loaded=0;
+function asset(name,apply,srgb=true){
+  loader.load('atlas/'+name+'.webp',t=>{
+    if(srgb)t.colorSpace=THREE.SRGBColorSpace;
+    t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
+    apply(t);renderer.domElement.dataset.maps=String(++loaded);
+  },undefined,()=>console.warn('Unavailable atlas layer',name));
+}
+function surface(mesh,name){
+  asset(name,t=>{
+    const m=mesh.material;
+    m.map?.dispose();m.map=t;m.needsUpdate=true;
+  });
+}
+asset('stars_milky_way',map=>{
+  const sky=new THREE.Mesh(new THREE.SphereGeometry(490,48,28),new THREE.MeshBasicMaterial({map,side:THREE.BackSide,color:0x888fba,depthWrite:false}));
+  sky.renderOrder=-10;sky.rotation.z=.6;scene.add(sky);
+});
+function atmosphere(body,tint,width){
+  const shell=new THREE.Mesh(new THREE.SphereGeometry(body.geometry.parameters.radius*width,64,40),
+    new THREE.ShaderMaterial({
+      uniforms:{tint:{value:new THREE.Color(tint)}},
+      vertexShader:`
+        varying vec3 normalV,eyeV,lightV;
+        void main(){
+          vec4 p=modelViewMatrix*vec4(position,1.);
+          normalV=normalMatrix*normal;
+          eyeV=-p.xyz;
+          lightV=(viewMatrix*vec4(0.,0.,0.,1.)).xyz-p.xyz;
+          gl_Position=projectionMatrix*p;
+        }`,
+      fragmentShader:`
+        uniform vec3 tint;
+        varying vec3 normalV,eyeV,lightV;
+        void main(){
+          vec3 n=normalize(normalV);
+          float rim=1.-max(0.,dot(n,normalize(eyeV)));
+          float day=smoothstep(-.38,.39,dot(n,normalize(lightV)));
+          gl_FragColor=vec4(tint,(.06+.74*day)*pow(rim,3.)*smoothstep(0.,.12,1.-rim));
+          #include <colorspace_fragment>
+        }`,
+      transparent:true,depthWrite:false,blending:THREE.AdditiveBlending
+    }));
+  body.add(shell);
+}
+function rings(mesh,r){
+  const g=new THREE.RingGeometry(r*1.18,r*2.29,192,1);
+  const uv=g.attributes.uv;
+  for(let j=0;j<uv.count;j++)uv.setXY(j,j<193?0:1,.5);
+  const mat=new THREE.MeshBasicMaterial({color:0xe7d7ba,side:THREE.DoubleSide,transparent:true,opacity:.62,depthWrite:false});
+  const disc=new THREE.Mesh(g,mat);disc.rotation.x=-Math.PI/2;mesh.add(disc);
+  asset('saturn_ring_alpha',t=>{mat.map=t;mat.opacity=1;mat.color.setHex(0xffffff);mat.needsUpdate=true});
+  // The shadow follows the Sun even when the viewer orbits Saturn.
+  mat.onBeforeCompile=s=>{
+    s.vertexShader='varying vec3 radial; varying vec3 toSun;\n'+s.vertexShader.replace('#include <begin_vertex>',`
+      #include <begin_vertex>
+      radial=mat3(modelMatrix)*position;
+      toSun=-modelMatrix[3].xyz;
+    `);
+    s.fragmentShader='varying vec3 radial; varying vec3 toSun;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
+      vec3 L=normalize(toSun);
+      float along=dot(radial,L);
+      float penumbra=smoothstep(1.77,1.99,length(radial-along*L));
+      outgoingLight*=along<0.?mix(.09,1.,penumbra):1.;
+      #include <opaque_fragment>
+    `);
+  };
+}
+function corona(){
+  const c=document.createElement('canvas');c.width=c.height=512;
+  const x=c.getContext('2d'),glow=x.createRadialGradient(256,256,0,256,256,256);
+  for(const [p,a] of [[0,0],[.32,0],[.35,.78],[.38,.4],[.47,.15],[.68,.04],[1,0]])glow.addColorStop(p,'rgba(255,143,39,'+a+')');
+  x.fillStyle=glow;x.fillRect(0,0,512,512);
+  const map=new THREE.CanvasTexture(c);map.colorSpace=THREE.SRGBColorSpace;
+  const halo=new THREE.Sprite(new THREE.SpriteMaterial({map,blending:THREE.AdditiveBlending,depthWrite:false}));
+  halo.scale.set(18,18,1);sun.add(halo);
+}
+let clouds;
+function blueMarble(mesh){
+  asset('earth_clouds',alphaMap=>{
+    clouds=new THREE.Mesh(new THREE.SphereGeometry(.858,72,48),new THREE.MeshStandardMaterial({
+      alphaMap,color:0xffffff,transparent:true,opacity:.94,roughness:1,depthWrite:false
+    }));
+    mesh.add(clouds);
+  },false);
+  asset('earth_nightmap',night=>{
+    const m=mesh.material;
+    m.emissiveMap=night;m.emissive.setHex(0xffefdf);
+    m.onBeforeCompile=s=>{
+      s.fragmentShader=s.fragmentShader.replace('#include <emissivemap_fragment>',`
+        #include <emissivemap_fragment>
+        vec3 solarDirection=normalize((viewMatrix*vec4(0.,0.,0.,1.)).xyz+vViewPosition);
+        totalEmissiveRadiance*=1.-smoothstep(-.32,.04,dot(normal,solarDirection));
+      `);
+    };
+    m.needsUpdate=true;
+  });
+}
 function tex(cols,bands){
   const c=document.createElement('canvas');c.width=512;c.height=256;const g=c.getContext('2d');g.fillStyle=cols[0];g.fillRect(0,0,512,256);
   if(bands)for(let y=0;y<256;){const h=4+Math.random()*22;g.fillStyle=cols[Math.random()*3|0];g.globalAlpha=.75;g.fillRect(0,y,512,h);y+=h}
@@ -158,15 +260,26 @@ function tex(cols,bands){
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;
 }
 const stars=new Float32Array(4500);for(let i=0;i<4500;i+=3){const v=new THREE.Vector3().randomDirection().multiplyScalar(250+Math.random()*200);v.toArray(stars,i)}
-const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(stars,3));scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xbfd0ff,size:1.2,sizeAttenuation:false})));
-const sun=new THREE.Mesh(new THREE.SphereGeometry(3.2,48,32),new THREE.MeshBasicMaterial({map:tex(['#ffb020','#ffe066','#ff7a00'])}));scene.add(sun);
-for(const [s,o] of [[3.6,.18],[4.3,.07]])sun.add(new THREE.Mesh(new THREE.SphereGeometry(s,32,24),new THREE.MeshBasicMaterial({color:0xffa733,transparent:true,opacity:o,depthWrite:false})));
+const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(stars,3));scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xbfd0ff,size:.84,transparent:true,opacity:.65,sizeAttenuation:false})));
+const sun=new THREE.Mesh(new THREE.SphereGeometry(3.2,96,64),new THREE.MeshBasicMaterial({map:tex(['#ffb020','#ffe066','#ff7a00'])}));scene.add(sun);
+surface(sun,'sun');corona();
+sun.material.onBeforeCompile=s=>{
+  s.fragmentShader=s.fragmentShader.replace('#include <opaque_fragment>',`
+    outgoingLight=outgoingLight*vec3(1.6,1.25,.95)+vec3(.24,.064,.004);
+    #include <opaque_fragment>
+  `);
+};
 const bodies=[{...SUN,mesh:sun,r:3.2}];
 P.forEach((p,i)=>{
-  const mesh=new THREE.Mesh(new THREE.SphereGeometry(p.r,40,28),new THREE.MeshStandardMaterial({map:tex(p.c,i===1||i>=4),roughness:.9}));scene.add(mesh);
-  if(p.ring){const ring=new THREE.Mesh(new THREE.RingGeometry(p.r*1.35,p.r*2.2,64),new THREE.MeshBasicMaterial({color:0xcbb583,side:2,transparent:true,opacity:.65}));ring.rotation.x=-1.2;mesh.add(ring)}
+  const mesh=new THREE.Mesh(new THREE.SphereGeometry(p.r,80,56),new THREE.MeshStandardMaterial({map:tex(p.c,i===1||i>=4),roughness:.9}));scene.add(mesh);
+  surface(mesh,['mercury','venus_atmosphere','earth_daymap','mars','jupiter','saturn','uranus','neptune'][i]);
+  mesh.rotation.order='ZXY';
+  mesh.rotation.z=THREE.MathUtils.degToRad([.03,177.4,23.44,25.2,3.1,26.7,97.8,28.3][i]);
+  if(i===2)blueMarble(mesh);
+  if(i!==0)atmosphere(mesh,[0,0xffce87,0x57adff,0xf69b69,0xffe1aa,0xffe0ae,0x95f7fa,0x70adff][i],i===2?1.053:1.024);
+  if(p.ring)rings(mesh,p.r);
   const pts=Array.from({length:128},(_,k)=>new THREE.Vector3(Math.cos(k/128*6.283)*p.o,0,Math.sin(k/128*6.283)*p.o));
-  scene.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x6677aa,transparent:true,opacity:.35})));
+  paths.push(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x6677aa,transparent:true,opacity:.35})));
   bodies.push({...p,mesh,ang:i*2.4});
 });
 bodies.forEach(b=>{const e=document.createElement('div');e.className='lb';e.onclick=()=>select(b);$('#labels').append(e);b.lb=e});
@@ -180,18 +293,37 @@ function card(){
     [lang==='pt'?'Diâmetro relativo':'Relative diameter',(sel.d/P[2].d).toLocaleString(t.loc,{maximumFractionDigits:2})+(lang==='pt'?' × Terra':' × Earth')],[t.a,n(sel.a)+' '+t.mi],[t.l,n(sel.a*1e6/299792.458/60)+' '+t.min],[t.p,sel.p<700?n(sel.p)+' '+t.days:n(sel.p/365.2)+' '+t.years],[t.h,n(sel.h)+' '+t.hours],[t.t,n(sel.t)+' °C'],[t.g,n(sel.g)+' m/s²'],[t.w,n(50*sel.g/9.8)+' kg'],[t.m,n(sel.m)]]:[];
   $('#card dl').replaceChildren(...rows.flatMap(([a,b])=>[Object.assign(document.createElement('dt'),{textContent:a}),Object.assign(document.createElement('dd'),{textContent:b})]));
 }
+function frameTarget(){
+  const phone=innerWidth<=700;
+  cam.setViewOffset(innerWidth,innerHeight,phone?0:102,innerHeight*(phone?.205:.049),innerWidth,innerHeight);
+}
 function select(b){
   sel=follow=b;card();
-  if(innerWidth<=700)cam.setViewOffset(innerWidth,innerHeight,0,innerHeight*.22,innerWidth,innerHeight);
-  const dir=cam.position.clone().sub(ctl.target).normalize();
-  ctl.target.copy(b.mesh.position);cam.position.copy(b.mesh.position).addScaledVector(dir,b.r*(innerWidth<700?12:9));
+  frameTarget();
+  for(const other of bodies)other.mesh.visible=other===b;
+  paths.forEach(p=>p.visible=false);belt.visible=false;moon.visible=b===earth;
+  extra();
+  const dir=b.p?b.mesh.position.clone().normalize().negate().applyAxisAngle(new THREE.Vector3(0,1,0),.86).setY(.43).normalize():new THREE.Vector3(0,.16,1).normalize();
+  ctl.minDistance=b.r*(b.ring?2.7:1.46);
+  const fit=Math.max(1,1/cam.aspect);
+  const zoom=b.ring?Math.max(innerWidth<=700?14:9.8,6.9*fit):Math.max(innerWidth<=700?8.6:5.05,3.36*fit);
+  ctl.target.copy(b.mesh.position);cam.position.copy(b.mesh.position).addScaledVector(dir,b.r*zoom);
   [...$('#list').children].forEach((e,k)=>e.classList.toggle('on',bodies[k]===b));
 }
-function home(){sel=follow=null;card();cam.clearViewOffset();[...$('#list').children].forEach(e=>e.classList.remove('on'));const d=Math.max(78,75/(innerWidth/innerHeight));ctl.target.set(0,0,0);cam.position.set(0,d*.68,d*.73)}
+let scenesReady=false;
+function home(){
+  sel=follow=null;
+  if(scenesReady){
+    for(const b of bodies)b.mesh.visible=true;
+    belt.visible=moon.visible=true;
+    paths.forEach(p=>p.visible=guides);
+    extra();
+  }
+  ctl.minDistance=4;sel=follow=null;card();cam.clearViewOffset();[...$('#list').children].forEach(e=>e.classList.remove('on'));const d=Math.max(78,75/(innerWidth/innerHeight));ctl.target.set(0,0,0);cam.position.set(0,d*.68,d*.73)}
 function ui(){
   const t=T[lang];document.documentElement.lang=lang==='pt'?'pt-MZ':'en';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
   $('#lang').textContent=lang==='pt'?'EN':'PT';$('#rate').textContent=rate()+' '+t.day;
-  $('#list').replaceChildren(...bodies.map(b=>{const e=document.createElement('button');e.textContent=b.n[I()];e.className=b===sel?'on':'';e.onclick=()=>select(b);return e}));
+  $('#list').replaceChildren(...bodies.map(b=>{const e=document.createElement('button');e.textContent=b.n[I()];e.className=b===sel?'on':'';e.onclick=()=>{if(tour)stop();select(b)};return e}));
   bodies.forEach(b=>b.lb.textContent=b.n[I()]);card();
 }
 $('#speed').oninput=()=>$('#rate').textContent=rate()+' '+T[lang].day;
@@ -203,38 +335,56 @@ renderer.domElement.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]
 renderer.domElement.addEventListener('pointerup',e=>{
   if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>8)return;
   ray.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2),cam);
-  const hit=ray.intersectObjects(bodies.map(b=>b.mesh),false)[0];if(hit)select(bodies.find(b=>b.mesh===hit.object));
+  const hit=ray.intersectObjects(bodies.filter(b=>b.mesh.visible).map(b=>b.mesh),false)[0];if(hit)select(bodies.find(b=>b.mesh===hit.object));
 });
-function resize(){renderer.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
+function resize(){renderer.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;if(sel)select(sel);cam.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();home();ui();
 const clock=new THREE.Clock(),v=new THREE.Vector3(),old=new THREE.Vector3();
 function place(dt){
   for(const b of bodies){if(!b.p)continue;b.ang+=dt*rate()*6.283/b.p;old.copy(b.mesh.position);b.mesh.position.set(Math.cos(b.ang)*b.o,0,-Math.sin(b.ang)*b.o);
     if(b===follow){old.subVectors(b.mesh.position,old);cam.position.add(old);ctl.target.add(old)}
-    b.mesh.rotation.y+=dt*(b.h===2802?-.15:.5)}
+    b.mesh.rotation.y+=dt*(b.h>100?.026:b.h>20?.105:.18)}
+  if(clouds)clouds.rotation.y+=dt*.016;
 }
 place(0);
 renderer.setAnimationLoop(()=>{
   const dt=Math.min(clock.getDelta(),.05);if(playing){place(dt);sun.rotation.y+=dt*.05}
   ctl.update();renderer.render(scene,cam);
-  for(const b of bodies){v.copy(b.mesh.position);v.y-=b.r;v.project(cam);b.lb.style.display=v.z<1?'':'none';b.lb.style.transform=`translate(${(v.x+1)/2*innerWidth}px,${(1-v.y)/2*innerHeight}px) translateX(-50%)`}
+  for(const b of bodies){v.copy(b.mesh.position);v.y-=b.r;v.project(cam);b.lb.style.display=guides&&v.z<1&&v.z> -1&&!sel?'':'none';b.lb.style.transform=`translate(${(v.x+1)/2*innerWidth}px,${(1-v.y)/2*innerHeight}px) translateX(-50%)`}
 });
 
 // ── Lua, cintura de asteróides, Plutão, visita, comparação, peso e perguntas ──
 const X3={pt:{tour:'▶ Visita',stop:'■ Parar',cmp:'⚖ Comparar',quiz:'❓ Perguntas',date:'Data simulada: ',ct:'Tamanhos à mesma escala',cs:'Aqui os diâmetros são proporcionais entre si. O Sol é tão grande que só se vê a sua margem.',w:'O seu peso na balança (kg)',close:'Fechar',next:'Seguinte',again:'Jogar outra vez',score:'Acertou ',best:'Melhor: '},
 en:{tour:'▶ Tour',stop:'■ Stop',cmp:'⚖ Compare',quiz:'❓ Quiz',date:'Simulated date: ',ct:'Sizes on the same scale',cs:'Diameters here are in true proportion. The Sun is so large that only its edge fits.',w:'Your weight on a scale (kg)',close:'Close',next:'Next',again:'Play again',score:'You scored ',best:'Best: '}};
-const pluto={n:['Plutão','Pluto'],d:2376,a:5906.4,p:90560,h:153.3,t:-225,g:.6,m:5,r:.3,o:43,ang:1,f:['Desde 2006 é classificado como planeta anão. É mais pequeno que a nossa Lua.','Classed as a dwarf planet since 2006. It is smaller than our Moon.']};
-pluto.mesh=new THREE.Mesh(new THREE.SphereGeometry(pluto.r,24,16),new THREE.MeshStandardMaterial({map:tex(['#bfa58a','#e8d8c0','#7d6654']),roughness:1}));scene.add(pluto.mesh);
+// An illustrative frost field, not a survey of Pluto.
+function frost(){
+  const c=document.createElement('canvas');c.width=768;c.height=384;
+  const x=c.getContext('2d');x.fillStyle='#ad8770';x.fillRect(0,0,768,384);
+  let seed=83;
+  const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+  for(let s=12;s<=768;s*=2){
+    const a=document.createElement('canvas');a.width=s;a.height=s/2;
+    const g=a.getContext('2d'),img=g.createImageData(s,s/2);
+    for(let i=0;i<img.data.length;i+=4){
+      const f=random();img.data.set([68+187*f,41+210*f,36+205*f,255],i);
+    }
+    g.putImageData(img,0,0);x.globalAlpha=.86/(1+Math.log2(s/12)*.52);
+    x.drawImage(a,0,0,768,384);
+  }
+  const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;return tex;
+}
+const pluto={n:['Plutão','Pluto'],d:2376,a:5906.4,p:90560,h:153.3,t:-225,g:.6,m:5,r:.3,o:43,ang:1,f:['Planeta anão desde 2006, menor que a Lua. A superfície apresentada é ilustrativa.','A dwarf planet since 2006, smaller than the Moon. This surface is illustrative.']};
+pluto.mesh=new THREE.Mesh(new THREE.SphereGeometry(pluto.r,24,16),new THREE.MeshStandardMaterial({map:frost(),roughness:1}));scene.add(pluto.mesh);
 const ring=(r,color,op)=>new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(Array.from({length:128},(_,k)=>new THREE.Vector3(Math.cos(k/128*6.283)*r,0,Math.sin(k/128*6.283)*r))),new THREE.LineBasicMaterial({color,transparent:true,opacity:op}));
-scene.add(ring(pluto.o,0x887766,.25));
+paths.push(ring(pluto.o,0x887766,.25));scene.add(...paths);
 pluto.lb=document.createElement('div');pluto.lb.className='lb';pluto.lb.onclick=()=>select(pluto);$('#labels').append(pluto.lb);bodies.push(pluto);
-const earth=bodies[3],moon=new THREE.Mesh(new THREE.SphereGeometry(.24,20,14),new THREE.MeshStandardMaterial({map:tex(['#aaa','#ddd','#777'])}));scene.add(moon,ring(0,0,0));
-const moonOrbit=ring(1.5,0xaaaaaa,.3);scene.add(moonOrbit);
-const belt=new THREE.InstancedMesh(new THREE.DodecahedronGeometry(.09),new THREE.MeshStandardMaterial({color:0x9a8f80}),700);
+const earth=bodies[3],moon=new THREE.Mesh(new THREE.SphereGeometry(.24,48,32),new THREE.MeshStandardMaterial({map:tex(['#aaa','#ddd','#777'])}));scene.add(moon);surface(moon,'moon');
+const moonOrbit=ring(1.5,0xaaaaaa,.3);scene.add(moonOrbit);paths.push(moonOrbit);
+const belt=new THREE.InstancedMesh(new THREE.DodecahedronGeometry(.048),new THREE.MeshStandardMaterial({color:0x9a8f80}),700);
 {const o=new THREE.Object3D();for(let i=0;i<700;i++){const a=Math.random()*6.283,r=16+Math.random()*2.3;o.position.set(Math.cos(a)*r,(Math.random()-.5)*.6,Math.sin(a)*r);o.scale.setScalar(.4+Math.random());o.updateMatrix();belt.setMatrixAt(i,o.matrix)}}
 scene.add(belt);
 let days=0;const basePlace=place;
-place=function(dt){basePlace(dt);days+=dt*rate();belt.rotation.y+=dt*rate()*6.283/1680;const a=days*6.283/27.3;moon.position.set(Math.cos(a)*1.5,0,-Math.sin(a)*1.5).add(earth.mesh.position);moonOrbit.position.copy(earth.mesh.position)};
+place=function(dt){basePlace(dt);days+=dt*rate();belt.rotation.y+=dt*rate()*6.283/1680;const a=days*6.283/27.3;moon.position.set(Math.cos(a)*1.5,0,-Math.sin(a)*1.5).add(earth.mesh.position);moon.rotation.y=a;moonOrbit.position.copy(earth.mesh.position)};
 place(0);
 const bar=document.createElement('div');bar.id='tools';document.body.append(bar);
 const dlg=document.createElement('dialog');dlg.id='panel';document.body.append(dlg);
@@ -249,7 +399,15 @@ function compare(){
   const g=dlg.querySelector('canvas').getContext('2d'),k=330/142984;
   g.fillStyle='#ffb020';g.beginPath();const sr=1392700*k/2;g.arc(40-sr,200,sr,0,7);g.fill();
   let px=90;g.textAlign='center';g.font='22px system-ui';
-  for(const b of bodies.slice(1)){const r=Math.max(1.5,b.d*k/2);px+=Math.max(r,40);const col=b.mesh.material.map.image.getContext('2d').createPattern(b.mesh.material.map.image,'repeat');g.fillStyle=col;g.beginPath();g.arc(px,200,r,0,7);g.fill();g.fillStyle='#fff';g.fillText(b.n[I()],px,400);px+=Math.max(r,40)+18}
+  for(const b of bodies.slice(1)){
+    const r=Math.max(1.5,b.d*k/2);px+=Math.max(r,40);
+    g.save();g.beginPath();g.arc(px,200,r,0,7);g.clip();
+    g.drawImage(b.mesh.material.map.image,px-r*2,200-r,4*r,2*r);
+    const shade=g.createRadialGradient(px-.38*r,200-.34*r,0,px,200,r);
+    shade.addColorStop(0,'#ffffff15');shade.addColorStop(.7,'#00000033');shade.addColorStop(1,'#000000d0');
+    g.fillStyle=shade;g.fillRect(px-r,200-r,2*r,2*r);g.restore();
+    g.fillStyle='#fff';g.fillText(b.n[I()],px,400);px+=Math.max(r,40)+18
+  }
   dlg.showModal();
 }
 function quiz(){
@@ -277,6 +435,9 @@ function quiz(){
 function extra(){
   const x=X3[lang],mk=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;return b};
   bar.replaceChildren(mk(tour?x.stop:x.tour,startTour),mk(x.cmp,compare),mk(x.quiz,()=>{if(tour)stop();quiz()}));
+  const toggle=mk(lang==='pt'?'Órbitas e nomes':'Orbits & names',()=>{guides=!guides;paths.forEach(p=>p.visible=guides);extra()});
+  toggle.classList.toggle('on',guides);toggle.setAttribute('aria-pressed',String(guides));if(sel)bar.append(mk(lang==='pt'?'Voltar':'Back',()=>{if(tour)stop();home()}));
+  else bar.append(toggle);
   pluto.lb.textContent=pluto.n[I()];
 }
 const baseCard=card;
@@ -303,6 +464,7 @@ $('#lang').onclick=()=>{lang=lang==='pt'?'en':'pt';try{localStorage.setItem('lan
 renderer.domElement.addEventListener('pointerdown',()=>{if(tour)stop()});
 setInterval(()=>{const d=new Date(Date.now()+days*864e5);date.textContent=isNaN(d)?'':X3[lang].date+d.toLocaleDateString(T[lang].loc)},250);
 ui();
+scenesReady=true;
 window.__ready=true;
 </script>
 <style>
@@ -311,7 +473,7 @@ dialog{margin:auto;max-width:min(420px,92vw);border:1px solid #ffffff33;border-r
 #boot{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:#0a1020;color:#fff;font:600 16px system-ui;text-align:center;padding:24px}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
 </style>
-<dialog id="help"><h2></h2><ul></ul><p><a href="https://danielpro.dev" target="_blank" rel="noopener">danielpro.dev</a> · DanielPro Labs</p><form method="dialog"><button>OK</button></form></dialog>
+<dialog id="help"><h2></h2><ul></ul><p><a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · WebP · <a href="./atlas/CREDITS.txt">Créditos / Credits</a></p><p><a href="https://danielpro.dev" target="_blank" rel="noopener">danielpro.dev</a> · DanielPro Labs</p><form method="dialog"><button>OK</button></form></dialog>
 <script>
 (()=>{const I={"title": "Sistema Solar 3D", "pt": ["Toque num planeta para abrir a ficha.", "«Visita» percorre os planetas; «Comparar» mostra os tamanhos reais.", "«Perguntas» testa o que aprendeu.", "Professores: ponha em pausa e use a lista para explicar um planeta de cada vez."], "en": ["Tap a planet to open its card.", "“Tour” visits each planet; “Compare” shows true sizes.", "“Quiz” tests what you learned.", "Teachers: pause and use the list to explain one planet at a time."]},d=document,h=d.querySelector('#help');
 const en=()=>d.documentElement.lang==='en';
