@@ -41,6 +41,21 @@ small{opacity:.45;font-size:10px;text-align:center}
 @media(pointer:coarse){button:not(.cell){min-height:40px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button,a,input{transition:none!important}}
 </style>
+<style>
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #93e9ff;outline-offset:2px}
+#boot .open-3d{position:sticky;top:0;z-index:5;background:#a6f4e6;color:#071c2b;font-weight:700}
+#boot .read-panel{max-width:1120px;margin-inline:auto}
+#boot .read-grid article{border-radius:14px;line-height:1.6}
+#boot .read-grid article[hidden]{display:none}
+#boot .read-grid h2{font-size:1.2rem;letter-spacing:-.02em}
+#boot input,#boot select{min-height:44px;font-size:16px}
+#list{scroll-padding-inline:10px;scrollbar-width:thin}
+@media(max-width:700px){#card{max-width:calc(100vw - 28px);overscroll-behavior:contain}#list button,header button{min-height:40px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<style>
+#card input[type=number]{font-size:16px;min-height:36px}#card input[aria-invalid=true]{outline:2px solid #ffaf91}#ctl #play{min-width:42px;min-height:42px}#rate{font-variant-numeric:tabular-nums}
+</style>
 </head>
 <body>
 <div id="boot">A carregar…</div>
@@ -82,14 +97,30 @@ for(const {card,planet} of entries){
   meter.setAttribute('aria-label',ratio.textContent);
   card.append(ratio,meter);
 }
+const caption=mk('p','');
+caption.setAttribute('role','status');
 order.onchange=()=>{
   const key=order.value;
   entries.sort((x,y)=>(x.planet[key]-y.planet[key])*(key==='d'?-1:1));
   grid.replaceChildren(...entries.map(x=>x.card));
+  caption.textContent=order.selectedOptions[0].text+' · '+entries.length+(en?' planets':' planetas');
 };
-section.append(order,grid);const retry=mk('button',lang==='en'?'Retry 3D':'Tentar 3D novamente');retry.onclick=()=>location.reload();section.append(retry);b.append(section);
+order.onchange();section.append(order,caption,grid);const retry=mk('button',lang==='en'?'Retry 3D':'Tentar 3D novamente');retry.onclick=()=>window.__ready?b.remove():location.reload();section.append(retry);b.append(section);
 }
-const start=Date.now();const interval=setInterval(()=>{if(window.__ready){b.remove();clearInterval(interval)}else if(!fallback&&Date.now()-start>2200){render()}},200);
+let reading = false;
+for (const event of ['pointerdown','keydown','scroll']) b.addEventListener(event,()=>{if(fallback)reading=true});
+const start=Date.now();
+const interval=setInterval(()=>{
+  if(window.__ready){
+    clearInterval(interval);
+    if(!reading){b.remove();return}
+    const open=document.createElement('button');
+    open.textContent=lang==='en'?'Open 3D':'Abrir 3D';
+    open.className='open-3d';
+    open.onclick=()=>b.remove();
+    b.prepend(open);
+  }else if(!fallback && Date.now()-start>2200) render();
+},200);
 })();
 </script>
 <noscript><p style="padding:24px">É necessário activar o JavaScript.</p></noscript>
@@ -114,9 +145,9 @@ const P=[
 const SUN={n:['Sol','Sun'],f:['A estrela no centro do Sistema Solar. A sua gravidade mantém os planetas em órbita.','The star at the centre of the Solar System. Its gravity keeps the planets in orbit.']};
 const T={pt:{title:'Sistema Solar 3D',sub:'Toque num planeta para abrir a ficha.',speed:'Velocidade',day:'dias/s',d:'Diâmetro',a:'Distância ao Sol',l:'A luz do Sol demora',p:'Volta ao Sol',h:'Duração do dia',t:'Temperatura média',g:'Gravidade',w:'50 kg na balança seriam',m:'Luas conhecidas',min:'min',days:'dias',years:'anos',hours:'horas',mi:'milhões km',src:'Tamanhos e distâncias fora de escala. Dados: NASA Planetary Fact Sheet (13/11/2026); luas: NASA Space Place (2026).',loc:'pt-PT'},
 en:{title:'3D Solar System',sub:'Tap a planet to open its card.',speed:'Speed',day:'days/s',d:'Diameter',a:'Distance from Sun',l:'Sunlight takes',p:'Orbit around Sun',h:'Length of day',t:'Mean temperature',g:'Gravity',w:'50 kg on a scale would read',m:'Known moons',min:'min',days:'days',years:'years',hours:'hours',mi:'million km',src:'Sizes and distances not to scale. Data: NASA Planetary Fact Sheet (13 Nov 2026); moons: NASA Space Place (2026).',loc:'en-GB'}};
-let lang='pt';try{lang=localStorage.getItem('lang')||'pt'}catch{}
+let lang='pt';try{lang=localStorage.getItem('lang')==='en'?'en':'pt'}catch{}
 const $=s=>document.querySelector(s),I=()=>lang==='pt'?0:1;
-const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));document.body.prepend(renderer.domElement);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,matchMedia("(pointer:coarse)").matches ? 1.5 : 2));document.body.prepend(renderer.domElement);
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1,.1,1000),ctl=new OrbitControls(cam,renderer.domElement);
 ctl.enableDamping=true;ctl.enablePan=false;ctl.minDistance=3;ctl.maxDistance=220;
 scene.add(new THREE.AmbientLight(0xffffff,.45),new THREE.PointLight(0xffffff,3,0,0));
@@ -165,7 +196,7 @@ function ui(){
 }
 $('#speed').oninput=()=>$('#rate').textContent=rate()+' '+T[lang].day;
 $('#play').onclick=()=>{playing=!playing;$('#play').textContent=playing?'❚❚':'▶'};
-$('#close').onclick=()=>{home()};$('#reset').onclick=home;
+$('#close').onclick=$('#reset').onclick=()=>{if(tour)stop();home()};
 $('#lang').onclick=()=>{lang=lang==='pt'?'en':'pt';try{localStorage.setItem('lang',lang)}catch{}ui()};
 const ray=new THREE.Raycaster();let down;
 renderer.domElement.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
@@ -210,6 +241,7 @@ const dlg=document.createElement('dialog');dlg.id='panel';document.body.append(d
 const date=document.createElement('div');date.id='date';$('#ctl').append(date);
 let tour=null,weight=50;
 function stop(){clearInterval(tour);tour=null;extra()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&tour)stop()});
 function startTour(){if(tour)return stop();let i=0;const go=()=>select(bodies[i++%bodies.length]);go();tour=setInterval(go,7000);extra()}
 function compare(){
   const x=X3[lang];dlg.innerHTML='<h2></h2><p></p><div style="overflow-x:auto"><canvas width="1500" height="420" style="width:1000px;max-width:none"></canvas></div><form method="dialog"><button></button></form>';
@@ -252,7 +284,17 @@ card=function(){
   baseCard();if(!sel||!sel.g)return;
   const lab=document.createElement('label'),inp=document.createElement('input'),out=document.createElement('b');
   lab.style.cssText='display:block;margin-top:10px;font-size:13px';inp.type='number';inp.min=1;inp.max=300;inp.value=weight;inp.style.cssText='width:70px;margin:0 8px;padding:4px;border-radius:8px;border:0';
-  const calc=()=>{weight=+inp.value||0;out.textContent='→ '+(weight*sel.g/9.8).toLocaleString(T[lang].loc,{maximumFractionDigits:1})+' kg'};inp.oninput=calc;lab.append(X3[lang].w,inp,out);calc();
+  inp.step='any';
+  out.setAttribute('role','status');
+  const calc=()=>{
+    const mass=inp.valueAsNumber;
+    const valid=Number.isFinite(mass)&&mass>=1&&mass<=300;
+    inp.setAttribute('aria-invalid',String(!valid));
+    if(!valid){out.textContent=lang==='pt'?'Usa 1 a 300 kg.':'Use 1 to 300 kg.';return}
+    weight=mass;
+    out.textContent='→ '+(weight*sel.g/9.8).toLocaleString(T[lang].loc,{maximumFractionDigits:1})+' kg';
+  };
+  inp.oninput=calc;lab.append(X3[lang].w,inp,out);calc();
   $('#card p').after(lab);$('#card label+label')?.remove();
 };
 const baseCardDl=card;card=function(){$('#card').querySelectorAll('label').forEach(e=>e.remove());baseCardDl()};
