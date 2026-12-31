@@ -1,0 +1,33 @@
+name: Prepare public atlas
+on:
+  push:
+    branches: ['codex/atlas-input-13']
+    paths: ['.github/workflows/atlas.yml']
+permissions:
+  contents: write
+jobs:
+  maps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare attributed static data on this branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p atlas
+          command -v convert || (sudo apt-get update -qq && sudo apt-get install -y imagemagick)
+          for n in sun mercury venus_atmosphere earth_daymap earth_nightmap earth_clouds mars jupiter saturn saturn_ring_alpha uranus neptune moon stars_milky_way pluto; do
+            ext=jpg
+            if [[ "$n" == saturn_ring_alpha ]]; then ext=png; fi
+            if curl -fsSL --max-time 20 --retry 1 "https://www.solarsystemscope.com/textures/download/2k_$n.$ext" -o "src.$ext" && identify "src.$ext"; then
+              width=1024
+              case "$n" in earth_daymap|jupiter|mars|stars_milky_way|saturn_ring_alpha) width=2048;; esac
+              convert "src.$ext" -resize "${width}x>" -strip -quality 88 "atlas/$n.webp"
+            else echo "Skipped $n"; fi
+          done
+          echo "Solar System Scope • https://www.solarsystemscope.com/textures/ • CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ • 2k maps resized and encoded in WebP. Colour, lighting and atmospheric effects in the viewer are illustrative." > atlas/CREDITS.txt
+          du -h atlas/*
+          git add -- atlas
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Prepare static maps for review"
+          git push origin HEAD:refs/heads/codex/atlas-input-13
